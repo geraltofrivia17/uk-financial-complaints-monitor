@@ -19,6 +19,11 @@ from .names import clean_name, name_key
 from .periods import normalise_label
 from .workbook import cell, is_blank, read_sheets, to_number
 
+# Published totals rows: "Totals", "Total (30/ 30 Threshold)", "Total of above", "Totals of the
+# above", "Overall total number of complaints ...". A business whose name starts with "Total"
+# ("Total Motor Insurance Ltd") is not one of them.
+TOTALS_ROW = re.compile(r"^(?:totals?(?:$|\s*\(|\s+of\b)|overall total\b)")
+
 # Ombudsman category -> FCA product group it corresponds to (None: no FCA equivalent).
 CATEGORY_TO_PRODUCT_GROUP = {
     "Banking & credit": "Banking and credit cards",
@@ -122,7 +127,7 @@ def _read_sheet(rows: list[tuple], measure: str, label: str, issues: list[dict])
             continue
         name = clean_name(raw_name)
         lowered = name.lower()
-        if lowered.startswith(("totals of", "overall total", "total")):
+        if TOTALS_ROW.match(lowered):
             for index, kind in columns.items():
                 value = to_number(cell(row, index))
                 if value is not None and kind not in ("business_name", "business_group"):

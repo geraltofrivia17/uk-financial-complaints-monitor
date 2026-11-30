@@ -20,6 +20,16 @@ _USER_AGENT = (
 )
 
 
+SPREADSHEET_MAGIC = (b"PK\x03\x04", b"\xd0\xcf\x11\xe0")  # .xlsx (zip) and .xls
+
+
+def _is_spreadsheet(path: Path) -> bool:
+    if not path.exists():
+        return False
+    with open(path, "rb") as f:
+        return f.read(4) in SPREADSHEET_MAGIC
+
+
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -33,15 +43,21 @@ def download(settings: Settings | None = None) -> pd.DataFrame:
         folder.mkdir(parents=True, exist_ok=True)
         target = folder / row.file
         status = "already present"
-        if not target.exists() or target.stat().st_size == 0:
+        if not _is_spreadsheet(target):
+            # Missing, empty, or an earlier response that was not a spreadsheet (an error page):
+            # fetch again, and keep the response only if it is a spreadsheet.
             request = urllib.request.Request(row.url, headers={"User-Agent": _USER_AGENT})
             try:
                 with urllib.request.urlopen(request, timeout=120) as response:
-                    target.write_bytes(response.read())
-                status = "downloaded"
+                    data = response.read()
+                if data[:4] in SPREADSHEET_MAGIC:
+                    target.write_bytes(data)
+                    status = "downloaded"
+                else:
+                    status = "not a spreadsheet"
             except OSError as error:
                 status = f"failed: {error}"
-        ok = target.exists() and target.read_bytes()[:4] in (b"PK\x03\x04", b"\xd0\xcf\x11\xe0")
+        ok = _is_spreadsheet(target)
         rows.append(
             {
                 "file": row.file,

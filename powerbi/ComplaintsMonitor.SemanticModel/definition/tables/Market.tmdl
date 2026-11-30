@@ -120,7 +120,7 @@ table Market
 	column uphold_rate
 		dataType: double
 		lineageTag: 37c72cd4-03ce-42b4-bb1b-67b771f82b73
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: uphold_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -130,7 +130,7 @@ table Market
 	column share_closed_3d
 		dataType: double
 		lineageTag: fd06971d-f2d2-4efc-8a0f-df5c88695377
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: share_closed_3d
 
 		annotation SummarizationSetBy = Automatic
@@ -140,7 +140,7 @@ table Market
 	column share_closed_over_8w
 		dataType: double
 		lineageTag: 37162501-bf07-4132-9835-55bd7a19bdec
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: share_closed_over_8w
 
 		annotation SummarizationSetBy = Automatic
@@ -150,7 +150,7 @@ table Market
 	column redress_per_upheld
 		dataType: double
 		lineageTag: 0d1876c0-8c5e-4252-be4b-6499675b5578
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: redress_per_upheld
 
 		annotation SummarizationSetBy = Automatic

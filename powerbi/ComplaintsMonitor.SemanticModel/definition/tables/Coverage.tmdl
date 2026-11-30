@@ -44,7 +44,7 @@ table Coverage
 	column coverage
 		dataType: double
 		lineageTag: b4b40123-c7ca-442b-a126-071303845edc
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: coverage
 
 		annotation SummarizationSetBy = Automatic

@@ -39,6 +39,7 @@ The two publishers share no identifier. An Ombudsman business is linked to an FC
 
 - **Uphold rate**: upheld / closed, recomputed from counts at whatever level is shown, never averaged across firms.
 - **Firm upheld counts** are not published; they are derived as the published rate x closed. As a check, the derived counts summed over firms are compared with the FCA's market totals (`dq_checks.csv`).
+- **Firm rates** leave out rows where the rate is not published, from both the count and the closed complaints it is divided by, so a firm's rate across several products or half-years is like for like.
 - **Ombudsman uphold rates** are published without the number of resolved cases behind them. Where they are combined across firms they are weighted by new cases, an approximation stated wherever it is used.
 
 ## Funnel plots

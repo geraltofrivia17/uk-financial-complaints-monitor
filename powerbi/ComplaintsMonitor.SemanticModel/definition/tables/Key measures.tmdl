@@ -129,12 +129,20 @@ table 'Key measures'
 		displayFolder: Firms
 		lineageTag: d2e82d94-864c-5fad-810b-13c63c263fc4
 
-	measure 'Firm uphold rate' = DIVIDE ( [Firm complaints upheld], [Firm complaints closed] )
+	/// Rows without a published uphold rate are left out of both sides, so the rate is like for like.
+	measure 'Firm uphold rate' =
+			VAR closedWithRate = SUMX ( 'Firm half-year', IF ( NOT ISBLANK ( 'Firm half-year'[upheld_derived] ), 'Firm half-year'[closed] ) )
+			RETURN
+			    DIVIDE ( [Firm complaints upheld], closedWithRate )
 		formatString: 0.0%
 		displayFolder: Firms
 		lineageTag: 163bc4cf-b2ea-597d-8f44-cd59f77c5e27
 
-	measure 'Firm closed within 3 days' = DIVIDE ( SUM ( 'Firm half-year'[closed_3d_derived] ), [Firm complaints closed] )
+	/// Rows without a published 3-day share are left out of both sides, so the share is like for like.
+	measure 'Firm closed within 3 days' =
+			VAR closedWithShare = SUMX ( 'Firm half-year', IF ( NOT ISBLANK ( 'Firm half-year'[closed_3d_derived] ), 'Firm half-year'[closed] ) )
+			RETURN
+			    DIVIDE ( SUM ( 'Firm half-year'[closed_3d_derived] ), closedWithShare )
 		formatString: 0.0%
 		displayFolder: Firms
 		lineageTag: d0975787-318d-5a75-ad3f-7d5e9e893923
