@@ -3,9 +3,9 @@
   "name": "footer",
   "position": {
     "x": 32,
-    "y": 1036,
+    "y": 996,
     "z": 9000,
-    "height": 36,
+    "height": 76,
     "width": 1856,
     "tabOrder": 9000
   },

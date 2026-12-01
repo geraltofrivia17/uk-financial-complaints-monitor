@@ -47,11 +47,11 @@ Complaints reporting for UK financial services, built from the public complaints
 
 The DAX measures (35, in display folders) recompute every rate from counts, and the "selected half-year" measures follow the page's period and default to the latest one.
 
-![Power BI: market overview](docs/images/powerbi_market_overview.png)
+![Power BI market overview page: headline cards for 2026 H1, complaints opened and the share upheld by product group from 2016 H2 to 2026 H1, and bar charts for the latest half-year](docs/images/powerbi_market_overview.png)
 
-![Power BI: firm benchmarking](docs/images/powerbi_firm_benchmarking.png)
+![Power BI firm benchmarking page: banking and credit card firms' uphold rates against complaints closed in 2026 H1, with the 13 firms outside the adjusted 99.8% limits listed](docs/images/powerbi_firm_benchmarking.png)
 
-![Power BI: firms against the Ombudsman](docs/images/powerbi_firms_vs_ombudsman.png)
+![Power BI page comparing firm uphold rates with Ombudsman uphold rates for 2025 H1, with firm and product pairs listed by largest gap](docs/images/powerbi_firms_vs_ombudsman.png)
 
 ## What is in the repository
 
