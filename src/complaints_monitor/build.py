@@ -51,17 +51,25 @@ def _months(start: pd.Series, end: pd.Series) -> pd.Series:
     return (days / 30.4375).round().astype(int)
 
 
-def load_sources(settings: Settings) -> pd.DataFrame:
+def load_sources(settings: Settings, until: str | None = None) -> pd.DataFrame:
+    """Releases in scope; with `until`, only those for that half-year or earlier (the release
+    replay builds the warehouse as it stood before the latest publications)."""
     sources = pd.read_csv(settings.config / "sources.csv")
     sources["period_label"] = sources["period_label"].map(normalise_label)
-    return sources[sources["period_label"].map(lambda p: _in_scope(p, settings.first_period))]
+    keep = sources["period_label"].map(lambda p: _in_scope(p, settings.first_period))
+    if until is not None:
+        keep &= sources["period_label"].map(label_sort_key) <= label_sort_key(until)
+    return sources[keep]
 
 
 def build(
-    settings: Settings | None = None, verbose: bool = True, allow_missing: bool = False
+    settings: Settings | None = None,
+    verbose: bool = True,
+    allow_missing: bool = False,
+    until: str | None = None,
 ) -> dict[str, pd.DataFrame]:
     settings = settings or load_settings()
-    sources = load_sources(settings)
+    sources = load_sources(settings, until)
     missing = [
         str(settings.raw / ("fca" if row.source == "FCA" else "fos") / row.file)
         for row in sources.itertuples()
@@ -262,7 +270,10 @@ def build(
         "firm_map": firm_map,
         "issues": issues_frame,
     }
-    tables["dq_checks"] = quality_checks(tables, reviewed)
+    listed = load_sources(settings)
+    fca_firm_rows = (listed.source == "FCA") & (listed.kind == "firm")
+    listed_fca = sorted(set(listed[fca_firm_rows].period_label), key=label_sort_key)
+    tables["dq_checks"] = quality_checks(tables, reviewed, listed_fca)
     write(tables, settings)
     return tables
 
@@ -290,7 +301,10 @@ def coverage(firm_product: pd.DataFrame, market: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def quality_checks(tables: dict[str, pd.DataFrame], reviewed: pd.DataFrame) -> pd.DataFrame:
+def quality_checks(
+    tables: dict[str, pd.DataFrame], reviewed: pd.DataFrame, listed_fca: list[str]
+) -> pd.DataFrame:
+    """`listed_fca`: the FCA firm-level half-years listed in config/sources.csv (in scope)."""
     fp = tables["fact_fca_firm_product"]
     market = tables["fact_fca_market"]
     fos_cat = tables["fact_fos_business_category"]
@@ -307,9 +321,9 @@ def quality_checks(tables: dict[str, pd.DataFrame], reviewed: pd.DataFrame) -> p
     add("FCA firm-product rows are unique", not fp.duplicated(key).any(), int(fp.duplicated(key).sum()), "0")
     add(
         "Every FCA release from the first period in scope is present",
-        fp.period_label.nunique() == 20,
+        set(fp.period_label) == set(listed_fca),
         fp.period_label.nunique(),
-        "20 half-years, 2016 H2 to 2026 H1",
+        f"{len(listed_fca)} half-years, {listed_fca[0]} to {listed_fca[-1]} (config/sources.csv)",
     )
     for column in ("pct_closed_3d", "pct_closed_3d_8w", "pct_upheld"):
         bad = int((~fp[column].dropna().between(0, 1)).sum())

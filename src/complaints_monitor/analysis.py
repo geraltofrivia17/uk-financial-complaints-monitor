@@ -23,7 +23,7 @@ from .settings import Settings, load_settings  # noqa: E402
 COLOURS = dict(zip(PRODUCT_GROUPS, ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"], strict=True))
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 Z95, Z998 = 1.96, 3.09
-SOURCE_AGGREGATE = "All firms reporting to the FCA, 2016 H2 to 2026 H1. Source: FCA aggregate complaints data"
+SOURCE_AGGREGATE = "All firms reporting to the FCA, {first} to {last}. Source: FCA aggregate complaints data"
 
 
 def _read(settings: Settings, name: str) -> pd.DataFrame:
@@ -250,7 +250,7 @@ def _line_chart(trend: pd.DataFrame, column: str, scale: float, gap: float, titl
         ax.plot(range(len(labels)), series[column] * scale, color=COLOURS[group], linewidth=2)
         ends[group] = series[column].iloc[-1] * scale
     _end_labels(ax, ends, len(labels) - 0.6, gap)
-    _style(ax, title, SOURCE_AGGREGATE)
+    _style(ax, title, SOURCE_AGGREGATE.format(first=labels[0], last=labels[-1]))
     _periods_axis(ax, labels)
     ax.set_xlim(-0.5, len(labels) + 4.5)
     if column == "opened":

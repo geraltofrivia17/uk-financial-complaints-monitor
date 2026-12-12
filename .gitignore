@@ -12,3 +12,4 @@ data/raw/
 
 # Power BI local cache and user settings
 **/.pbi/
+data/replay/

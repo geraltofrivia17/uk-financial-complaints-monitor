@@ -1,0 +1,26 @@
+{
+  "held_back": "2026 H1",
+  "replayed_from": "2025 H2",
+  "sql_tests_failing": {
+    "before": [
+      "no data-quality check failed during the build"
+    ],
+    "after": [],
+    "reloaded": []
+  },
+  "dq_failing_before": [
+    "Every FCA release from the first period in scope is present",
+    "Every close name pair has a review decision"
+  ],
+  "dq_failing_after": [],
+  "new_market_periods": [
+    "2026 H1"
+  ],
+  "market_figures_revised": 51,
+  "half_years_revised": 5,
+  "revised_figures_in_view": 51,
+  "revised_figures_in_analysis": 51,
+  "tables": 12,
+  "tables_identical_on_reload": 12,
+  "tables_matching_processed_files": 12
+}

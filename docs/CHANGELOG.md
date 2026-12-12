@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Release replay (`python -m complaints_monitor replay`): builds and loads a separate database without the latest half-year, then with it, then loads again; reports the restated market figures and checks that they reach the reporting view and the analysis tables and that a reload adds no rows. Results in `outputs/replay/`.
+- Refresh and handover guide (`docs/refresh_guide.md`).
+- The release-completeness check and the trend charts' source line take the half-years from `config/sources.csv` instead of a fixed 2016 H2 to 2026 H1; the SQL test name no longer names the last half-year.
 - Firm names: when a firm's latest name was published in capitals, the most recent mixed-case spelling of the same name is shown instead (for example "National Westminster Bank Plc"). Renames are not undone.
 - Consumer credit: spreadsheet error values (`#DIV/0!` in the upheld column, five cells across 2017 H1, 2017 H2 and 2019 H1) are now logged in `issues.csv`; they were already treated as missing.
 - Power BI: the funnel scatter uses a logarithmic x-axis and grey for firms within limits; smaller bubbles on the Ombudsman scatter; firm table font reduced so every column fits.

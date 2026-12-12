@@ -1,6 +1,6 @@
 check,status,actual,expected,detail
 FCA firm-product rows are unique,pass,0,0,
-Every FCA release from the first period in scope is present,pass,20,"20 half-years, 2016 H2 to 2026 H1",
+Every FCA release from the first period in scope is present,pass,20,"20 half-years, 2016 H2 to 2026 H1 (config/sources.csv)",
 pct_closed_3d lies between 0 and 1,pass,0,0 rows outside,
 pct_closed_3d_8w lies between 0 and 1,pass,0,0 rows outside,
 pct_upheld lies between 0 and 1,pass,0,0 rows outside,

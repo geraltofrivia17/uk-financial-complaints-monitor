@@ -1,7 +1,8 @@
 """Write README.md from templates/README.md.tmpl and the measured outputs.
 
-Every number in the README comes from outputs/findings.json or
-data/processed/dq_checks.csv, so the text cannot drift from the data.
+Every number in the README comes from outputs/findings.json,
+data/processed/dq_checks.csv or outputs/replay/replay_summary.json, so the text cannot drift from
+the data.
 """
 
 from __future__ import annotations
@@ -97,6 +98,16 @@ def fields(settings: Settings) -> dict[str, str]:
         "coverage_range": str(
             coverage["Firm-level complaints are a large but partial share of the market total"]
         ),
+        **replay_fields(settings),
+    }
+
+
+def replay_fields(settings: Settings) -> dict[str, str]:
+    summary = json.loads((settings.outputs / "replay" / "replay_summary.json").read_text())
+    return {
+        "replay_held": summary["held_back"],
+        "replay_revised": str(summary["market_figures_revised"]),
+        "replay_half_years": str(summary["half_years_revised"]),
     }
 
 

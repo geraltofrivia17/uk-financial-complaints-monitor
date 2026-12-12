@@ -5,6 +5,7 @@ build      parse them into data/processed and run the data-quality checks
 load       rebuild the SQL Server warehouse and run the SQL data tests
 analyse    write the findings tables and charts to outputs/
 report     write README.md from the findings
+replay     hold back the latest releases, then add them: check revisions and reloads
 all        build, load, analyse and report
 """
 
@@ -22,7 +23,8 @@ def main(argv: list[str] | None = None) -> int:
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("command", choices=["download", "build", "load", "analyse", "report", "all"])
+    commands = ["download", "build", "load", "analyse", "report", "all", "replay"]
+    parser.add_argument("command", choices=commands)
     args = parser.parse_args(argv)
     settings = load_settings()
     status = 0
@@ -57,6 +59,20 @@ def main(argv: list[str] | None = None) -> int:
         from .report import write_readme
 
         write_readme(settings)
+    if args.command == "replay":
+        from .replay import run
+
+        summary = run(settings)
+        problems = bool(
+            summary["sql_tests_failing"]["after"]
+            or summary["sql_tests_failing"]["reloaded"]
+            or summary["dq_failing_after"]
+            or summary["revised_figures_in_view"] != summary["market_figures_revised"]
+            or summary["revised_figures_in_analysis"] != summary["market_figures_revised"]
+            or summary["tables_identical_on_reload"] != summary["tables"]
+            or summary["tables_matching_processed_files"] != summary["tables"]
+        )
+        status = max(status, int(problems))
     return status
 
 

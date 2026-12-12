@@ -1,0 +1,13 @@
+table,rows_before,checksum_before,rows,checksum,rows_reloaded,checksum_reloaded,rows_in_processed_files,reload_identical,rows_match_files
+dw.dim_period,39,1039522490,40,-117456275,40,-117456275,40,True,True
+dw.dim_product_group,5,-157816223,5,-157816223,5,-157816223,5,True,True
+dw.dim_firm,614,-1244091422,636,-1220843511,636,-1220843511,636,True,True
+dw.fact_fca_firm_product,7747,-901582882,8133,-1157334789,8133,-1157334789,8133,True,True
+dw.fact_fca_consumer_credit,2639,1470898719,2797,-1892014589,2797,-1892014589,2797,True,True
+dw.fact_fca_market,95,386758378,100,1705009883,100,1705009883,100,True,True
+dw.fca_market_revisions,318,-244296864,359,-980270471,359,-980270471,359,True,True
+dw.firm_map,452,202960462,466,2050001914,466,2050001914,466,True,True
+dw.fact_fos_business_category,9729,-811793702,10190,-1812343125,10190,-1812343125,10190,True,True
+dw.fact_fos_business,4414,2147069175,4666,524183245,4666,524183245,4666,True,True
+dq.checks,16,1424094641,16,1535549105,16,1535549105,16,True,True
+dq.issues,193,-2113661928,196,-1087439665,196,-1087439665,196,True,True

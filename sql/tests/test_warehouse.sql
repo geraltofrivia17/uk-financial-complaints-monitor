@@ -6,7 +6,7 @@
 SELECT period_label, product_group FROM dw.fact_fca_market
 WHERE closed <> closed_within_3d + closed_3d_8w + closed_over_8w;
 
--- test: every FCA half-year from 2016 H2 to 2026 H1 has market totals for all five product groups
+-- test: every FCA half-year in the warehouse has market totals for all five product groups
 SELECT p.period_label FROM dw.dim_period AS p
 LEFT JOIN dw.fact_fca_market AS m ON m.period_label = p.period_label
 WHERE p.source = 'FCA'
