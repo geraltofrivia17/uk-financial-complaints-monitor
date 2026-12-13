@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Power BI: straight lines instead of smoothed curves on the trend charts (a smoothed curve draws values between half-years that do not exist); darker and larger secondary text (subtitles, axis labels, legends, data labels, card labels, source lines) so the README screenshots are readable at GitHub's width; smaller legend and axis text on the two scatter charts so every label fits. The three README screenshots are re-rendered from a PDF export. Report re-published to the Power BI Service on 13 December 2026.
+- Refresh guide: how to update the screenshots, and that the Power BI Service copy has to be published again after a refresh.
 - Replay check corrected: a restated figure for a measure the analysis table does not carry (closed between 3 days and 8 weeks) was counted as reaching that table. It is now reported as outside the table's scope, and the check compares only the figures the table carries. The 12 December result said all 51 restated figures reached the analysis table; 44 did, and the other 7 are for that measure.
 - Release replay (`python -m complaints_monitor replay`): builds and loads a separate database without the latest half-year, then with it, then loads again; reports the restated market figures and checks that they reach the reporting view and the analysis tables and that a reload adds no rows. Results in `outputs/replay/`.
 - Refresh and handover guide (`docs/refresh_guide.md`).

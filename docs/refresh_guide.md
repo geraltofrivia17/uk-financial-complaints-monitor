@@ -18,7 +18,7 @@ How to add a new half-year when the FCA and the Financial Ombudsman Service publ
 6. **Load and test.** `python -m complaints_monitor load` rebuilds the warehouse from `data/processed` and runs the SQL data tests. Every test should pass.
 7. **Findings and README.** `python -m complaints_monitor analyse`, then `python -m complaints_monitor report`. Read the new README text before publishing it: the wording is generated, but the reader should still check the figures make sense.
 8. **Check the refresh.** `python -m complaints_monitor replay` (below).
-9. **Power BI.** Open `powerbi/ComplaintsMonitor.pbip` in Power BI Desktop, select Refresh, and check that the slicers default to the new half-year on each page. Save, then update the screenshots in `docs/images/` if the README shows them.
+9. **Power BI.** Open `powerbi/ComplaintsMonitor.pbip` in Power BI Desktop, select Refresh, and check that the slicers default to the new half-year on each page. Save, then update the screenshots in `docs/images/` if the README shows them: File > Export > Export to PDF, then render pages 1 to 3 to PNG at 1600 px wide (a screen capture from a wide-gamut or HDR monitor shifts the colours). If the report is shared from the Power BI Service, publish again (File > Publish > My workspace, replace): the Service copy is a snapshot with no scheduled refresh, so it does not update on its own.
 10. **Tests and commit.** `pytest` (set `COMPLAINTS_SQL_TESTS=1` to include the SQL Server tests), `ruff check src tests`, then commit with a message naming the half-year.
 
 ## Checking the refresh: `replay`

@@ -33,8 +33,8 @@
                   {
                     "value": "Complaints and uphold rates for one firm over time, by product group, from the FCA firm-level data. Each row keeps the firm's own reporting dates.",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#605E5C"
+                      "fontSize": "13pt",
+                      "color": "#3B3A39"
                     }
                   }
                 ]

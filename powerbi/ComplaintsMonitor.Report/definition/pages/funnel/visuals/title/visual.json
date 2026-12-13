@@ -33,8 +33,8 @@
                   {
                     "value": "Firm uphold rate against the pooled rate for the product group, with limits widened for normal variation between firms. Firms with 100+ closed complaints.",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#605E5C"
+                      "fontSize": "13pt",
+                      "color": "#3B3A39"
                     }
                   }
                 ]

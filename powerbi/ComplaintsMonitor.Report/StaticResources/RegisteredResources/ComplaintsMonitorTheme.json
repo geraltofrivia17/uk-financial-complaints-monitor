@@ -1,5 +1,78 @@
 {
   "name": "ComplaintsMonitorTheme",
-  "foregroundNeutralSecondary": "#424242",
-  "foregroundNeutralTertiary": "#616161"
+  "foregroundNeutralSecondary": "#3B3A39",
+  "foregroundNeutralTertiary": "#484644",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#323130"
+              }
+            },
+            "fontSize": 13
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#323130"
+              }
+            },
+            "fontSize": 13
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#323130"
+              }
+            },
+            "fontSize": 13
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#323130"
+              }
+            },
+            "fontSize": 13
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#3B3A39"
+              }
+            }
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#252423"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "lineChartType": "linear"
+          }
+        ]
+      }
+    }
+  }
 }

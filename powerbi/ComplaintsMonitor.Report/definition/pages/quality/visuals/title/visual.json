@@ -33,8 +33,8 @@
                   {
                     "value": "Checks run on every build. Firm-level complaints are expected to be a large but partial share of the market total: the two cover different populations.",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#605E5C"
+                      "fontSize": "13pt",
+                      "color": "#3B3A39"
                     }
                   }
                 ]
