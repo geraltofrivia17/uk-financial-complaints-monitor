@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Replay check corrected: a restated figure for a measure the analysis table does not carry (closed between 3 days and 8 weeks) was counted as reaching that table. It is now reported as outside the table's scope, and the check compares only the figures the table carries. The 12 December result said all 51 restated figures reached the analysis table; 44 did, and the other 7 are for that measure.
 - Release replay (`python -m complaints_monitor replay`): builds and loads a separate database without the latest half-year, then with it, then loads again; reports the restated market figures and checks that they reach the reporting view and the analysis tables and that a reload adds no rows. Results in `outputs/replay/`.
 - Refresh and handover guide (`docs/refresh_guide.md`).
 - The release-completeness check and the trend charts' source line take the half-years from `config/sources.csv` instead of a fixed 2016 H2 to 2026 H1; the SQL test name no longer names the last half-year.

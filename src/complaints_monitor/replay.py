@@ -111,6 +111,38 @@ def _trend_values(trend: pd.DataFrame, keys: pd.DataFrame) -> pd.Series:
     return keys.merge(long, on=[*KEY, "measure"], how="left")["value"]
 
 
+def check_revisions(revised: pd.DataFrame, analysis_columns) -> pd.DataFrame:
+    """Mark whether each revised figure reached the reporting view and the analysis table.
+
+    The analysis table carries only some measures. A revised figure for a measure it does not
+    carry is outside its scope: reported as such, not counted as reaching it. A figure in scope
+    reached it only if the table holds the new value.
+    """
+    revised = revised.copy()
+    revised["in_view"] = revised.view_after == revised.after
+    revised["in_analysis_scope"] = revised.measure.isin(list(analysis_columns))
+    revised["in_analysis"] = revised.in_analysis_scope & (revised.analysis_after == revised.after)
+    return revised
+
+
+def problems(summary: dict) -> list[str]:
+    """Reasons the replay failed after the release; empty when it passed."""
+    found = []
+    if summary["sql_tests_failing"]["after"] or summary["sql_tests_failing"]["reloaded"]:
+        found.append("SQL data tests failed")
+    if summary["dq_failing_after"]:
+        found.append("data-quality checks failed")
+    if summary["revised_figures_in_view"] != summary["market_figures_revised"]:
+        found.append("a revised figure did not reach the reporting view")
+    if summary["revised_figures_in_analysis"] != summary["revised_figures_in_analysis_scope"]:
+        found.append("a revised figure the analysis table carries did not reach it")
+    if summary["tables_identical_on_reload"] != summary["tables"]:
+        found.append("a second load changed a table")
+    if summary["tables_matching_processed_files"] != summary["tables"]:
+        found.append("a table's rows differ from its processed file")
+    return found
+
+
 def _failing_checks(settings: Settings) -> list[str]:
     checks = pd.read_csv(settings.processed / "dq_checks.csv")
     return checks.loc[checks.status == "fail", "check"].tolist()
@@ -178,10 +210,7 @@ def run(settings: Settings | None = None, verbose: bool = True) -> dict:
     revised["view_after"] = _view_values(view_after, keys).to_numpy()
     trend_after = pd.read_csv(after.outputs / "tables" / "market_trend.csv")
     revised["analysis_after"] = _trend_values(trend_after, keys).to_numpy()
-    revised["in_view"] = revised.view_after == revised.after
-    revised["in_analysis"] = (revised.analysis_after == revised.after) | (
-        ~revised.measure.isin(trend_after.columns)
-    )
+    revised = check_revisions(revised, trend_after.columns)
     revised.to_csv(out / "replay_revisions.csv", index=False, lineterminator="\n")
 
     new_periods = sorted(set(view_after.period_label) - set(view_before.period_label), key=label_sort_key)
@@ -201,7 +230,10 @@ def run(settings: Settings | None = None, verbose: bool = True) -> dict:
         "market_figures_revised": len(revised),
         "half_years_revised": int(revised.period_label.nunique()),
         "revised_figures_in_view": int(revised.in_view.sum()),
+        "revised_figures_in_analysis_scope": int(revised.in_analysis_scope.sum()),
         "revised_figures_in_analysis": int(revised.in_analysis.sum()),
+        "revised_figures_outside_analysis": int((~revised.in_analysis_scope).sum()),
+        "measures_outside_analysis": sorted(revised.loc[~revised.in_analysis_scope, "measure"].unique()),
         "tables": len(tables),
         "tables_identical_on_reload": int(tables.reload_identical.sum()),
         "tables_matching_processed_files": int(tables.rows_match_files.sum()),

@@ -74,7 +74,7 @@ The DAX measures (35, in display folders) recompute every rate from counts, and 
 - **Funnel limits.** Each firm's uphold rate is compared with the pooled rate for its product group. The adjusted limits add the between-firm variance estimated from winsorised z-scores (Spiegelhalter, 2005). Only firms with 100 or more closed complaints are included.
 - **Market totals are revised.** Each FCA release restates about ten earlier half-years. The latest published figure is used, and every revision is kept ([fca_market_revisions.csv](data/processed/fca_market_revisions.csv)).
 
-- **Refreshes are replayed.** `python -m complaints_monitor replay` holds back the latest half-year, loads the warehouse without it, then adds it and loads twice on a separate database. Replaying 2026 H1 showed the 51 market figures it restated (across 5 earlier half-years) reaching the reporting view and the analysis tables, and a second load leaving every table unchanged ([refresh guide](docs/refresh_guide.md)).
+- **Refreshes are replayed.** `python -m complaints_monitor replay` holds back the latest half-year, loads the warehouse without it, then adds it and loads twice on a separate database. Replaying 2026 H1 showed all 51 market figures it restated (across 5 earlier half-years) reaching the reporting view, and the 44 of them that the analysis tables carry reaching those too (7 are for a measure the analysis tables do not hold); a second load left every table unchanged ([refresh guide](docs/refresh_guide.md)).
 
 More detail: [methodology](docs/methodology.md), [data dictionary](docs/data_dictionary.md), [decision log](docs/decisions.md), [refresh and handover guide](docs/refresh_guide.md).
 

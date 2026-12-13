@@ -19,7 +19,12 @@
   "market_figures_revised": 51,
   "half_years_revised": 5,
   "revised_figures_in_view": 51,
-  "revised_figures_in_analysis": 51,
+  "revised_figures_in_analysis_scope": 44,
+  "revised_figures_in_analysis": 44,
+  "revised_figures_outside_analysis": 7,
+  "measures_outside_analysis": [
+    "closed_3d_8w"
+  ],
   "tables": 12,
   "tables_identical_on_reload": 12,
   "tables_matching_processed_files": 12

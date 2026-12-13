@@ -1,52 +1,52 @@
-period_label,product_group,measure,before,after,view_before,view_after,analysis_after,in_view,in_analysis
-2023 H2,Insurance & pure protection,opened,754194.0,754195.0,754194,754195,754195.0,True,True
-2024 H1,Insurance & pure protection,redress_not_upheld,6754274.0,6754923.0,6754274,6754923,6754923.0,True,True
-2024 H1,Insurance & pure protection,redress_upheld,55514338.0,55520856.0,55514338,55520856,55520856.0,True,True
-2024 H2,Insurance & pure protection,redress_not_upheld,4365997.0,4366096.0,4365997,4366096,4366096.0,True,True
-2024 H2,Insurance & pure protection,redress_upheld,50107333.0,50116705.0,50107333,50116705,50116705.0,True,True
-2025 H1,Decumulation & pensions,closed,96036.0,96075.0,96036,96075,96075.0,True,True
-2025 H1,Decumulation & pensions,closed_3d_8w,60504.0,60204.0,60504,60204,,True,True
-2025 H1,Decumulation & pensions,closed_over_8w,16166.0,16393.0,16166,16393,16393.0,True,True
-2025 H1,Decumulation & pensions,closed_within_3d,19366.0,19478.0,19366,19478,19478.0,True,True
-2025 H1,Decumulation & pensions,opened,94035.0,94075.0,94035,94075,94075.0,True,True
-2025 H1,Decumulation & pensions,redress_not_upheld,6139814.0,6140724.0,6139814,6140724,6140724.0,True,True
-2025 H1,Decumulation & pensions,redress_upheld,38949617.0,38948895.0,38949617,38948895,38948895.0,True,True
-2025 H1,Decumulation & pensions,upheld,64825.0,64841.0,64825,64841,64841.0,True,True
-2025 H1,Insurance & pure protection,closed_3d_8w,347969.0,347971.0,347969,347971,,True,True
-2025 H1,Insurance & pure protection,closed_within_3d,316736.0,316734.0,316736,316734,316734.0,True,True
-2025 H1,Insurance & pure protection,redress_not_upheld,6600988.0,6605546.0,6600988,6605546,6605546.0,True,True
-2025 H1,Insurance & pure protection,redress_upheld,78778696.0,78781381.0,78778696,78781381,78781381.0,True,True
-2025 H1,Investments,closed,61381.0,61386.0,61381,61386,61386.0,True,True
-2025 H1,Investments,closed_3d_8w,38490.0,38389.0,38490,38389,,True,True
-2025 H1,Investments,closed_over_8w,8905.0,8987.0,8905,8987,8987.0,True,True
-2025 H1,Investments,closed_within_3d,13986.0,14010.0,13986,14010,14010.0,True,True
-2025 H1,Investments,opened,58305.0,58310.0,58305,58310,58310.0,True,True
-2025 H1,Investments,redress_not_upheld,1033468.0,1033918.0,1033468,1033918,1033918.0,True,True
-2025 H1,Investments,redress_upheld,20748995.0,20748545.0,20748995,20748545,20748545.0,True,True
-2025 H2,Banking and credit cards,opened,857757.0,857758.0,857757,857758,857758.0,True,True
-2025 H2,Decumulation & pensions,closed,88781.0,89001.0,88781,89001,89001.0,True,True
-2025 H2,Decumulation & pensions,closed_3d_8w,57986.0,57996.0,57986,57996,,True,True
-2025 H2,Decumulation & pensions,closed_over_8w,11616.0,11842.0,11616,11842,11842.0,True,True
-2025 H2,Decumulation & pensions,closed_within_3d,19179.0,19163.0,19179,19163,19163.0,True,True
-2025 H2,Decumulation & pensions,opened,87844.0,88052.0,87844,88052,88052.0,True,True
-2025 H2,Decumulation & pensions,redress_not_upheld,3755036.0,3754976.0,3755036,3754976,3754976.0,True,True
-2025 H2,Decumulation & pensions,redress_upheld,34636479.0,34604526.0,34636479,34604526,34604526.0,True,True
-2025 H2,Decumulation & pensions,upheld,60880.0,61008.0,60880,61008,61008.0,True,True
-2025 H2,Home finance,closed,76430.0,76319.0,76430,76319,76319.0,True,True
-2025 H2,Home finance,closed_3d_8w,46943.0,46866.0,46943,46866,,True,True
-2025 H2,Home finance,closed_over_8w,3042.0,3039.0,3042,3039,3039.0,True,True
-2025 H2,Home finance,closed_within_3d,26445.0,26414.0,26445,26414,26414.0,True,True
-2025 H2,Home finance,redress_upheld,10753957.0,10752232.0,10753957,10752232,10752232.0,True,True
-2025 H2,Home finance,upheld,42076.0,42033.0,42076,42033,42033.0,True,True
-2025 H2,Insurance & pure protection,closed,658207.0,658494.0,658207,658494,658494.0,True,True
-2025 H2,Insurance & pure protection,closed_3d_8w,325293.0,325579.0,325293,325579,,True,True
-2025 H2,Insurance & pure protection,closed_over_8w,24209.0,24274.0,24209,24274,24274.0,True,True
-2025 H2,Insurance & pure protection,closed_within_3d,308705.0,308641.0,308705,308641,308641.0,True,True
-2025 H2,Insurance & pure protection,opened,665370.0,665591.0,665370,665591,665591.0,True,True
-2025 H2,Insurance & pure protection,redress_not_upheld,4696678.0,4695352.0,4696678,4695352,4695352.0,True,True
-2025 H2,Insurance & pure protection,redress_upheld,44824558.0,44831913.0,44824558,44831913,44831913.0,True,True
-2025 H2,Insurance & pure protection,upheld,366614.0,366759.0,366614,366759,366759.0,True,True
-2025 H2,Investments,closed_3d_8w,37677.0,37650.0,37677,37650,,True,True
-2025 H2,Investments,closed_over_8w,5284.0,5328.0,5284,5328,5328.0,True,True
-2025 H2,Investments,closed_within_3d,13551.0,13534.0,13551,13534,13534.0,True,True
-2025 H2,Investments,opened,54280.0,54278.0,54280,54278,54278.0,True,True
+period_label,product_group,measure,before,after,view_before,view_after,analysis_after,in_view,in_analysis_scope,in_analysis
+2023 H2,Insurance & pure protection,opened,754194.0,754195.0,754194,754195,754195.0,True,True,True
+2024 H1,Insurance & pure protection,redress_not_upheld,6754274.0,6754923.0,6754274,6754923,6754923.0,True,True,True
+2024 H1,Insurance & pure protection,redress_upheld,55514338.0,55520856.0,55514338,55520856,55520856.0,True,True,True
+2024 H2,Insurance & pure protection,redress_not_upheld,4365997.0,4366096.0,4365997,4366096,4366096.0,True,True,True
+2024 H2,Insurance & pure protection,redress_upheld,50107333.0,50116705.0,50107333,50116705,50116705.0,True,True,True
+2025 H1,Decumulation & pensions,closed,96036.0,96075.0,96036,96075,96075.0,True,True,True
+2025 H1,Decumulation & pensions,closed_3d_8w,60504.0,60204.0,60504,60204,,True,False,False
+2025 H1,Decumulation & pensions,closed_over_8w,16166.0,16393.0,16166,16393,16393.0,True,True,True
+2025 H1,Decumulation & pensions,closed_within_3d,19366.0,19478.0,19366,19478,19478.0,True,True,True
+2025 H1,Decumulation & pensions,opened,94035.0,94075.0,94035,94075,94075.0,True,True,True
+2025 H1,Decumulation & pensions,redress_not_upheld,6139814.0,6140724.0,6139814,6140724,6140724.0,True,True,True
+2025 H1,Decumulation & pensions,redress_upheld,38949617.0,38948895.0,38949617,38948895,38948895.0,True,True,True
+2025 H1,Decumulation & pensions,upheld,64825.0,64841.0,64825,64841,64841.0,True,True,True
+2025 H1,Insurance & pure protection,closed_3d_8w,347969.0,347971.0,347969,347971,,True,False,False
+2025 H1,Insurance & pure protection,closed_within_3d,316736.0,316734.0,316736,316734,316734.0,True,True,True
+2025 H1,Insurance & pure protection,redress_not_upheld,6600988.0,6605546.0,6600988,6605546,6605546.0,True,True,True
+2025 H1,Insurance & pure protection,redress_upheld,78778696.0,78781381.0,78778696,78781381,78781381.0,True,True,True
+2025 H1,Investments,closed,61381.0,61386.0,61381,61386,61386.0,True,True,True
+2025 H1,Investments,closed_3d_8w,38490.0,38389.0,38490,38389,,True,False,False
+2025 H1,Investments,closed_over_8w,8905.0,8987.0,8905,8987,8987.0,True,True,True
+2025 H1,Investments,closed_within_3d,13986.0,14010.0,13986,14010,14010.0,True,True,True
+2025 H1,Investments,opened,58305.0,58310.0,58305,58310,58310.0,True,True,True
+2025 H1,Investments,redress_not_upheld,1033468.0,1033918.0,1033468,1033918,1033918.0,True,True,True
+2025 H1,Investments,redress_upheld,20748995.0,20748545.0,20748995,20748545,20748545.0,True,True,True
+2025 H2,Banking and credit cards,opened,857757.0,857758.0,857757,857758,857758.0,True,True,True
+2025 H2,Decumulation & pensions,closed,88781.0,89001.0,88781,89001,89001.0,True,True,True
+2025 H2,Decumulation & pensions,closed_3d_8w,57986.0,57996.0,57986,57996,,True,False,False
+2025 H2,Decumulation & pensions,closed_over_8w,11616.0,11842.0,11616,11842,11842.0,True,True,True
+2025 H2,Decumulation & pensions,closed_within_3d,19179.0,19163.0,19179,19163,19163.0,True,True,True
+2025 H2,Decumulation & pensions,opened,87844.0,88052.0,87844,88052,88052.0,True,True,True
+2025 H2,Decumulation & pensions,redress_not_upheld,3755036.0,3754976.0,3755036,3754976,3754976.0,True,True,True
+2025 H2,Decumulation & pensions,redress_upheld,34636479.0,34604526.0,34636479,34604526,34604526.0,True,True,True
+2025 H2,Decumulation & pensions,upheld,60880.0,61008.0,60880,61008,61008.0,True,True,True
+2025 H2,Home finance,closed,76430.0,76319.0,76430,76319,76319.0,True,True,True
+2025 H2,Home finance,closed_3d_8w,46943.0,46866.0,46943,46866,,True,False,False
+2025 H2,Home finance,closed_over_8w,3042.0,3039.0,3042,3039,3039.0,True,True,True
+2025 H2,Home finance,closed_within_3d,26445.0,26414.0,26445,26414,26414.0,True,True,True
+2025 H2,Home finance,redress_upheld,10753957.0,10752232.0,10753957,10752232,10752232.0,True,True,True
+2025 H2,Home finance,upheld,42076.0,42033.0,42076,42033,42033.0,True,True,True
+2025 H2,Insurance & pure protection,closed,658207.0,658494.0,658207,658494,658494.0,True,True,True
+2025 H2,Insurance & pure protection,closed_3d_8w,325293.0,325579.0,325293,325579,,True,False,False
+2025 H2,Insurance & pure protection,closed_over_8w,24209.0,24274.0,24209,24274,24274.0,True,True,True
+2025 H2,Insurance & pure protection,closed_within_3d,308705.0,308641.0,308705,308641,308641.0,True,True,True
+2025 H2,Insurance & pure protection,opened,665370.0,665591.0,665370,665591,665591.0,True,True,True
+2025 H2,Insurance & pure protection,redress_not_upheld,4696678.0,4695352.0,4696678,4695352,4695352.0,True,True,True
+2025 H2,Insurance & pure protection,redress_upheld,44824558.0,44831913.0,44824558,44831913,44831913.0,True,True,True
+2025 H2,Insurance & pure protection,upheld,366614.0,366759.0,366614,366759,366759.0,True,True,True
+2025 H2,Investments,closed_3d_8w,37677.0,37650.0,37677,37650,,True,False,False
+2025 H2,Investments,closed_over_8w,5284.0,5328.0,5284,5328,5328.0,True,True,True
+2025 H2,Investments,closed_within_3d,13551.0,13534.0,13551,13534,13534.0,True,True,True
+2025 H2,Investments,opened,54280.0,54278.0,54280,54278,54278.0,True,True,True

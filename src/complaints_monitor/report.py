@@ -108,6 +108,8 @@ def replay_fields(settings: Settings) -> dict[str, str]:
         "replay_held": summary["held_back"],
         "replay_revised": str(summary["market_figures_revised"]),
         "replay_half_years": str(summary["half_years_revised"]),
+        "replay_in_analysis": str(summary["revised_figures_in_analysis"]),
+        "replay_outside_analysis": str(summary["revised_figures_outside_analysis"]),
     }
 
 

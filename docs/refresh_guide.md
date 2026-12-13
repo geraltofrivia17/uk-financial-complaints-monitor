@@ -27,18 +27,18 @@ How to add a new half-year when the FCA and the Financial Ombudsman Service publ
 
 - `outputs/replay/replay_summary.json`: the overall result;
 - `outputs/replay/replay_tables.csv`: rows and a checksum for every warehouse table before the release, after it, and after loading the same data again;
-- `outputs/replay/replay_revisions.csv`: every market figure the new release changed, with its value before and after, in the warehouse view used by Power BI (`rpt.v_market_half_year`), and in the analysis table (`outputs/tables/market_trend.csv`).
+- `outputs/replay/replay_revisions.csv`: every market figure the new release changed, with its value before and after, in the warehouse view used by Power BI (`rpt.v_market_half_year`), and in the analysis table (`outputs/tables/market_trend.csv`). The analysis table does not carry every measure; a figure for a measure it does not hold is marked as outside its scope (`in_analysis_scope` false) rather than counted as reaching it.
 
-The command fails if, after the release, any SQL test or data-quality check fails, a revised figure has not reached the view or the analysis table, a second load changes any table, or a table's rows differ from its processed file.
+The command fails if, after the release, any SQL test or data-quality check fails, a revised figure has not reached the view, a revised figure for a measure the analysis table carries is missing from it or has the old value, a second load changes any table, or a table's rows differ from its processed file.
 
 Before the release, two checks are expected to fail and are reported rather than treated as errors: the build notices that a half-year listed in `config/sources.csv` is missing, and name pairs that only become exact matches once the new release adds a firm are offered for review.
 
-## Result of the replay on 12 December 2026
+## Result of the replay (12 December 2026, rerun 13 December)
 
 Holding back 2026 H1 (FCA firm-level and aggregate releases and the Ombudsman release) and then adding it:
 
 - The new half-year reached every table: for example 7,747 to 8,133 firm, product and period rows, 95 to 100 market rows and 4,414 to 4,666 Ombudsman business rows.
-- The 2026 H1 aggregate release restated **51 market figures across five earlier half-years** (2023 H2 to 2025 H2, mostly 2025 H1 and 2025 H2). All 51 new values reached the warehouse view and the analysis table, replacing the old ones.
+- The 2026 H1 aggregate release restated **51 market figures across five earlier half-years** (2023 H2 to 2025 H2, mostly 2025 H1 and 2025 H2). All 51 new values reached the warehouse view, replacing the old ones. The analysis table carries 44 of them, and all 44 reached it; the other 7 are for complaints closed between 3 days and 8 weeks, a measure the analysis table does not hold. (Corrected on 13 December 2026: the first version of this check counted those 7 as reaching the analysis table, and this guide said all 51 did. The replay was rerun with the corrected check and gave the counts above.)
 - Loading the same data again left all 12 tables with the same rows and checksums, and every table's rows matched its processed file: no duplicates.
 - After the release, all SQL data tests and data-quality checks passed. Before it, the two expected checks failed: 2026 H1 was missing, and two close name pairs (Salad Finance Limited with Salary Finance Limited, Arch Insurance (UK) Limited with AXA Insurance UK Plc) were waiting for review.
 - The refreshed replay warehouse matched the main warehouse table for table (rows and checksums).

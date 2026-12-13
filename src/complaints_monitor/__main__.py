@@ -60,19 +60,13 @@ def main(argv: list[str] | None = None) -> int:
 
         write_readme(settings)
     if args.command == "replay":
-        from .replay import run
+        from .replay import problems, run
 
         summary = run(settings)
-        problems = bool(
-            summary["sql_tests_failing"]["after"]
-            or summary["sql_tests_failing"]["reloaded"]
-            or summary["dq_failing_after"]
-            or summary["revised_figures_in_view"] != summary["market_figures_revised"]
-            or summary["revised_figures_in_analysis"] != summary["market_figures_revised"]
-            or summary["tables_identical_on_reload"] != summary["tables"]
-            or summary["tables_matching_processed_files"] != summary["tables"]
-        )
-        status = max(status, int(problems))
+        failed = problems(summary)
+        for reason in failed:
+            print(f"Replay failed: {reason}")
+        status = max(status, int(bool(failed)))
     return status
 
 
