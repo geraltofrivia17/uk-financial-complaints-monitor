@@ -10,8 +10,8 @@ Each entry records a decision, the alternatives and the evidence. Later entries 
 ## Microsoft stack: SQL Server and Power BI
 
 **Decision:** a SQL Server (T-SQL) warehouse and a Power BI report, with Python for ingestion and checks.
-**Why:** SQL Server and Power BI are what most UK banks and insurers use for complaints and conduct reporting, and Power BI is the BI tool most often named in UK analyst adverts. The report reads from SQL views, so the logic is visible and testable in one place.
-**Alternatives:** PostgreSQL or DuckDB with Tableau (simpler to run, less typical of the target employers).
+**Why:** SQL Server and Power BI are a common pairing for regulated reporting, and the report reads from SQL views, so the logic is visible and testable in one place.
+**Alternatives:** PostgreSQL or DuckDB with Tableau (simpler to run locally).
 
 ## Parse by meaning, not by position
 
